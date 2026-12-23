@@ -27,7 +27,12 @@ force-inactive-lock = true
   [profiles.default.backup]
   source = ["/Users/{{USERNAME}}"]
   host = "{{BACKUP_HOST}}"
-  exclude-file = "/Users/{{USERNAME}}/backups/config/excludes.txt"
+  # Shared defaults, then personal patterns (.gitignored). Both must exist:
+  # restic aborts on a missing exclude file. bin/configure.sh creates the second.
+  exclude-file = [
+    "/Users/{{USERNAME}}/backups/config/excludes.txt",
+    "/Users/{{USERNAME}}/backups/config/excludes.local.txt",
+  ]
   exclude-caches = true
   one-file-system = true
   tag = ["scheduled"]

@@ -13,10 +13,11 @@ bin/schedule-install.sh    idempotent launchd installer (4 agents)
 bin/restic-wrap.sh         loads Keychain secrets, execs resticprofile
 bin/restic-notify.sh       POSTs run-after / run-after-fail notifications
 config/profiles.toml.tmpl  resticprofile retention, locks, hooks, schedule-log targets
-config/excludes.txt        backup exclusions
+config/excludes.txt        backup exclusions (shared defaults)
+config/excludes.local.txt.example  personal exclusions: copied by configure.sh to excludes.local.txt
 ```
 
-`bin/*.tmpl` and `config/*.toml.tmpl` are committed; their rendered outputs are .gitignored.
+`bin/*.tmpl` and `config/*.toml.tmpl` are committed; their rendered outputs are .gitignored. So is `config/excludes.local.txt`: put exclusions specific to your machine there rather than in `config/excludes.txt`.
 
 Notifications are optional. The author's setup posts to a private Hermes webhook route (`NOTIFY_AUTH=hmac`); if you fork this, either plug in your own notifier or leave `NOTIFY_ENDPOINT` empty in `site.conf` to disable them entirely.
 

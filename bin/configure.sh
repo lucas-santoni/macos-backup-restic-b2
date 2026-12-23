@@ -65,6 +65,14 @@ NOTIFY_ENDPOINT_ESC=$(sed_escape "${NOTIFY_ENDPOINT:-}")
 NOTIFY_AUTH_ESC=$(sed_escape "$NOTIFY_AUTH")
 NOTIFY_KEYCHAIN_SERVICE_ESC=$(sed_escape "$NOTIFY_KEYCHAIN_SERVICE")
 
+# Personal exclusions: create once, never overwrite. Must exist before
+# profiles.toml refers to it, or restic aborts the backup.
+LOCAL_EXCLUDES="$REPO/config/excludes.local.txt"
+if [[ ! -e "$LOCAL_EXCLUDES" ]]; then
+  cp "$LOCAL_EXCLUDES.example" "$LOCAL_EXCLUDES"
+  echo "created: config/excludes.local.txt"
+fi
+
 templates=(
   "bin/restic-wrap.sh.tmpl:bin/restic-wrap.sh"
   "bin/schedule-install.sh.tmpl:bin/schedule-install.sh"

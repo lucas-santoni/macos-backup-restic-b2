@@ -1,0 +1,10 @@
+# Personal backup exclusions for this machine, applied on top of
+# config/excludes.txt. Same syntax: one restic exclude pattern per line.
+#
+# bin/configure.sh copies this example to config/excludes.local.txt if that
+# file doesn't exist yet, and never overwrites it. The copy is .gitignored, so
+# patterns that reveal which tools you use stay out of the repo. Keep the file
+# even if it's empty: restic refuses to run when an exclude file is missing.
+#
+# Example:
+# **/.some-tool/cache

@@ -1,6 +1,9 @@
 # Per-machine config (copied from site.conf.example by the user).
 site.conf
 
+# Personal exclusions (created from the .example by bin/configure.sh).
+config/excludes.local.txt
+
 # Output of bin/configure.sh — regenerated from the .tmpl files.
 bin/restic-wrap.sh
 bin/restic-notify.sh
