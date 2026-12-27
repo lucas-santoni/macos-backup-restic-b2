@@ -19,7 +19,7 @@ config/excludes.local.txt.example  personal exclusions: copied by configure.sh t
 
 `bin/*.tmpl` and `config/*.toml.tmpl` are committed; their rendered outputs are .gitignored. So is `config/excludes.local.txt`: put exclusions specific to your machine there rather than in `config/excludes.txt`.
 
-Notifications are optional. The author's setup posts to a private Hermes webhook route (`NOTIFY_AUTH=hmac`); if you fork this, either plug in your own notifier or leave `NOTIFY_ENDPOINT` empty in `site.conf` to disable them entirely.
+Notifications are optional. Leave `NOTIFY_ENDPOINT` empty in `site.conf` to disable them entirely, or point it at a webhook that accepts the JSON built by `bin/restic-notify.sh.tmpl` (`NOTIFY_AUTH` selects a bearer token or an HMAC signature).
 
 ## Setup
 
